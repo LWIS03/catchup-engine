@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Polygon?>
+<?import javafx.scene.text.Text?>
+<?import um.catchup.catchup.HexBoardView?>
+<?import um.catchup.catchup.SevenSegmentDisplay?>
+<?import um.catchup.catchup.SmileyFace?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="um.catchup.catchup.BoardController"
+           styleClass="desktop" alignment="TOP_CENTER"
+           stylesheets="@board-view.css">
+
+    <VBox styleClass="window" maxWidth="-Infinity" maxHeight="-Infinity">
+        <fx:include source="title-bar.fxml"/>
+
+        <!-- menu bar -->
+        <HBox spacing="2.0">
+            <padding>
+                <Insets top="2.0" bottom="2.0"/>
+            </padding>
+            <Button fx:id="goBackButton" onAction="#onGoBack" styleClass="menu-item" focusTraversable="false">
+                <graphic>
+                    <HBox>
+                        <Text text="G" underline="true" styleClass="menu-text"/>
+                        <Text text="ame" styleClass="menu-text"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            <Button onAction="#onToggleHelp" styleClass="menu-item" focusTraversable="false">
+                <graphic>
+                    <HBox>
+                        <Text text="H" underline="true" styleClass="menu-text"/>
+                        <Text text="elp" styleClass="menu-text"/>
+                    </HBox>
+                </graphic>
+            </Button>
+            <Button onAction="#onToggleLabels" styleClass="menu-item" focusTraversable="false">
+                <graphic>
+                    <HBox>
+                        <Text text="V" underline="true" styleClass="menu-text"/>
+                        <Text text="iew" styleClass="menu-text"/>
+                    </HBox>
+                </graphic>
+            </Button>
+        </HBox>
+
+        <VBox styleClass="raised-1" spacing="6.0">
+            <padding>
+                <Insets top="6.0" right="6.0" bottom="6.0" left="6.0"/>
+            </padding>
+
+            <Label fx:id="helpBox" styleClass="help-box" wrapText="true" maxWidth="378.0"
+                   visible="false" managed="false"
+                   text="White opens with a single stone; after that, place 1 or 2 stones per turn. If your opponent's move sets a new record for the largest group, you may place up to 3 on your next turn. When the board is full, the largest connected group wins (ties are broken by the next largest)."/>
+
+            <!-- score header: largest group of each colour, turn marker and the new-game face -->
+            <BorderPane styleClass="sunken-2">
+                <padding>
+                    <Insets top="5.0" right="6.0" bottom="5.0" left="6.0"/>
+                </padding>
+                <left>
+                    <HBox alignment="CENTER_LEFT" spacing="5.0">
+                        <SevenSegmentDisplay fx:id="whiteScore"/>
+                        <VBox alignment="CENTER" spacing="3.0">
+                            <Circle radius="5.5" styleClass="header-stone-white"/>
+                            <Polygon fx:id="whiteTurnMark" points="0,5,4,0,8,5" styleClass="turn-mark"/>
+                        </VBox>
+                    </HBox>
+                </left>
+                <center>
+                    <Button fx:id="newGameButton" onAction="#onNewGame" styleClass="face-button" focusTraversable="false">
+                        <graphic>
+                            <SmileyFace fx:id="face"/>
+                        </graphic>
+                    </Button>
+                </center>
+                <right>
+                    <HBox alignment="CENTER_RIGHT" spacing="5.0">
+                        <VBox alignment="CENTER" spacing="3.0">
+                            <Circle radius="5.5" styleClass="header-stone-black"/>
+                            <Polygon fx:id="blackTurnMark" points="0,5,4,0,8,5" styleClass="turn-mark"/>
+                        </VBox>
+                        <SevenSegmentDisplay fx:id="blackScore"/>
+                    </HBox>
+                </right>
+            </BorderPane>
+
+            <StackPane styleClass="sunken-3, board-well">
+                <HexBoardView fx:id="boardView"/>
+            </StackPane>
+
+            <HBox spacing="6.0" alignment="CENTER_RIGHT">
+                <Button fx:id="undoButton" text="Undo" onAction="#onUndo" styleClass="win-button" focusTraversable="false"/>
+                <Button fx:id="confirmButton" text="End turn" onAction="#onConfirmTurn"
+                        styleClass="win-button, default" minWidth="100.0" focusTraversable="false"/>
+            </HBox>
+
+            <VBox spacing="3.0">
+                <Label text="History"/>
+                <ListView fx:id="historyList" styleClass="history-list" maxWidth="378.0" focusTraversable="false"/>
+            </VBox>
+        </VBox>
+
+        <!-- status bar -->
+        <HBox spacing="2.0">
+            <padding>
+                <Insets top="2.0"/>
+            </padding>
+            <HBox styleClass="sunken-1, status-cell" alignment="CENTER_LEFT" spacing="5.0" HBox.hgrow="ALWAYS" minWidth="0.0">
+                <Circle fx:id="turnDot" radius="4.5" styleClass="status-stone, white"/>
+                <Label fx:id="statusLabel" text="Catch-Up"/>
+                <HBox fx:id="thinkingDots">
+                    <Label text="."/>
+                    <Label text="."/>
+                    <Label text="."/>
+                </HBox>
+            </HBox>
+            <HBox styleClass="sunken-1, status-cell" alignment="CENTER">
+                <padding>
+                    <Insets left="7.0" right="7.0"/>
+                </padding>
+                <Label fx:id="clockLabel"/>
+            </HBox>
+            <HBox styleClass="sunken-1, status-cell" alignment="CENTER">
+                <padding>
+                    <Insets left="7.0" right="7.0"/>
+                </padding>
+                <Label fx:id="statusRightLabel"/>
+            </HBox>
+        </HBox>
+    </VBox>
+</StackPane>

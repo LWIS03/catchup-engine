@@ -1,0 +1,365 @@
+/* Catch-Up — Windows 95 style skin
+ *
+ * Bevels are built from stacked background layers: each layer is shifted by
+ * its insets so that 1px strips of the layer underneath show on the top/left
+ * or bottom/right edge, which is how the classic 3D borders are drawn.
+ */
+
+.root {
+    -fx-font-family: "Tahoma";
+    -fx-font-size: 12px;
+    -fx-text-fill: #000000;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.label {
+    -fx-text-fill: #000000;
+}
+
+/* teal "desktop" behind the window */
+.desktop {
+    -fx-background-color: #008080;
+    -fx-padding: 40 16 40 16;
+}
+
+/* ------------------------------------------------------------------ */
+/* Window frame + title bar                                           */
+/* ------------------------------------------------------------------ */
+
+.window {
+    -fx-background-color: #dfdfdf, #0a0a0a, #ffffff, #808080, #c0c0c0;
+    -fx-background-insets: 0, 1 0 0 1, 1 1 1 1, 2 1 1 2, 2;
+    -fx-padding: 3;
+}
+
+.title-bar {
+    -fx-background-color: linear-gradient(to right, #000080, #1084d0);
+    -fx-min-height: 20;
+    -fx-pref-height: 20;
+    -fx-max-height: 20;
+    -fx-padding: 0 3 0 5;
+}
+
+.title-text {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+
+.title-icon {
+    -fx-background-color: #0a0a0a, #ffffff, #c0c0c0;
+    -fx-background-insets: 0, 0 1 1 0, 1;
+    -fx-min-width: 12;
+    -fx-min-height: 12;
+    -fx-max-width: 12;
+    -fx-max-height: 12;
+}
+
+.title-button {
+    -fx-background-color: #0a0a0a, #ffffff, #808080, #c0c0c0;
+    -fx-background-insets: 0, 0 1 1 0, 1 1 1 1, 1 2 2 1;
+    -fx-background-radius: 0;
+    -fx-min-width: 16;
+    -fx-pref-width: 16;
+    -fx-max-width: 16;
+    -fx-min-height: 14;
+    -fx-pref-height: 14;
+    -fx-max-height: 14;
+    -fx-padding: 0;
+    -fx-font-size: 10px;
+    -fx-text-fill: #000000;
+}
+
+.title-button:pressed {
+    -fx-background-color: #ffffff, #0a0a0a, #808080, #c0c0c0;
+    -fx-background-insets: 0, 0 1 1 0, 1 1 1 1, 2 1 1 2;
+}
+
+/* ------------------------------------------------------------------ */
+/* Buttons                                                            */
+/* ------------------------------------------------------------------ */
+
+.win-button {
+    -fx-background-color: #0a0a0a, #ffffff, #808080, #dfdfdf, #c0c0c0;
+    -fx-background-insets: 0, 0 1 1 0, 1 1 1 1, 1 2 2 1, 2;
+    -fx-background-radius: 0;
+    -fx-min-width: 75;
+    -fx-min-height: 23;
+    -fx-pref-height: 23;
+    -fx-padding: 0 12 0 12;
+    -fx-text-fill: #000000;
+}
+
+.win-button:pressed {
+    -fx-background-color: #ffffff, #0a0a0a, #dfdfdf, #808080, #c0c0c0;
+    -fx-background-insets: 0, 0 1 1 0, 1 1 1 1, 1 2 2 1, 2;
+    -fx-padding: 1 11 0 13;
+}
+
+/* default button: extra 1px black outline, bold label */
+.win-button.default {
+    -fx-background-color: #000000, #0a0a0a, #ffffff, #808080, #dfdfdf, #c0c0c0;
+    -fx-background-insets: 0, 1, 1 2 2 1, 2 2 2 2, 2 3 3 2, 3;
+    -fx-font-weight: bold;
+}
+
+.win-button.default:pressed {
+    -fx-background-color: #000000, #808080, #c0c0c0;
+    -fx-background-insets: 0, 1, 2;
+}
+
+/* disabled text: grey with a white "etched" shadow, no fading */
+.win-button:disabled {
+    -fx-opacity: 1;
+    -fx-text-fill: #808080;
+    -fx-effect: dropshadow(one-pass-box, #ffffff, 0, 0, 1, 1);
+}
+
+.spin-button {
+    -fx-background-color: #0a0a0a, #ffffff, #c0c0c0;
+    -fx-background-insets: 0, 0 1 1 0, 1;
+    -fx-background-radius: 0;
+    -fx-min-width: 16;
+    -fx-pref-width: 16;
+    -fx-max-width: 16;
+    -fx-min-height: 10;
+    -fx-pref-height: 10;
+    -fx-max-height: 10;
+    -fx-padding: 0;
+    -fx-font-size: 6px;
+    -fx-text-fill: #000000;
+}
+
+.spin-button:pressed {
+    -fx-background-color: #0a0a0a, #c0c0c0;
+    -fx-background-insets: 0, 1 0 0 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* Sunken / raised panels                                             */
+/* ------------------------------------------------------------------ */
+
+/* white text field look (spinner value, history list) */
+.field {
+    -fx-background-color: #808080, #ffffff, #0a0a0a, #dfdfdf, #ffffff;
+    -fx-background-insets: 0, 1 0 0 1, 1 1 1 1, 2 1 1 2, 2;
+    -fx-padding: 2 5 2 6;
+}
+
+/* thin raised edge around the game area */
+.raised-1 {
+    -fx-background-color: #808080, #ffffff, #c0c0c0;
+    -fx-background-insets: 0, 0 1 1 0, 1;
+}
+
+/* thin sunken edge (status bar cells) */
+.sunken-1 {
+    -fx-background-color: #ffffff, #808080, #c0c0c0;
+    -fx-background-insets: 0, 0 1 1 0, 1;
+}
+
+/* 2px sunken edge (score header) */
+.sunken-2 {
+    -fx-background-color: #ffffff, #808080, #c0c0c0;
+    -fx-background-insets: 0, 0 2 2 0, 2;
+}
+
+/* 3px sunken edge (board well) */
+.sunken-3 {
+    -fx-background-color: #ffffff, #808080, #c0c0c0;
+    -fx-background-insets: 0, 0 3 3 0, 3;
+}
+
+/* etched frame with a caption, like a Win95 group box */
+.group-box {
+    -fx-border-color: #ffffff, #808080;
+    -fx-border-width: 1, 1;
+    -fx-border-insets: 1 0 0 1, 0 1 1 0;
+    -fx-padding: 16 10 10 10;
+}
+
+.group-caption {
+    -fx-background-color: #c0c0c0;
+    -fx-padding: 0 3 0 3;
+}
+
+.caption-stone-white {
+    -fx-fill: #ffffff;
+    -fx-stroke: #000000;
+}
+
+.caption-stone-black {
+    -fx-fill: #000000;
+    -fx-stroke: #000000;
+}
+
+/* ------------------------------------------------------------------ */
+/* Radio buttons                                                      */
+/* ------------------------------------------------------------------ */
+
+.radio-button {
+    -fx-text-fill: #000000;
+    -fx-label-padding: 0 0 0 6;
+    -fx-cursor: hand;
+}
+
+.radio-button .radio {
+    -fx-background-color:
+        linear-gradient(to bottom right, #808080 50%, #ffffff 50%),
+        linear-gradient(to bottom right, #0a0a0a 50%, #dfdfdf 50%),
+        #ffffff;
+    -fx-background-insets: 0, 1, 2;
+    -fx-background-radius: 6, 5, 4;
+    -fx-padding: 4;
+}
+
+.radio-button .radio .dot {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 2;
+}
+
+.radio-button:selected .radio .dot {
+    -fx-background-color: #000000;
+}
+
+/* ------------------------------------------------------------------ */
+/* Game screen                                                        */
+/* ------------------------------------------------------------------ */
+
+.menu-item {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-padding: 2 7 2 7;
+}
+
+.menu-item .menu-text {
+    -fx-fill: #000000;
+}
+
+.menu-item:hover {
+    -fx-background-color: #000080;
+}
+
+.menu-item:hover .menu-text {
+    -fx-fill: #ffffff;
+}
+
+.help-box {
+    -fx-background-color: #000000, #ffffe1;
+    -fx-background-insets: 0, 1;
+    -fx-padding: 6 8 6 8;
+    -fx-font-size: 11px;
+}
+
+/* black box holding the red seven-segment digits */
+.led-box {
+    -fx-background-color: #ffffff, #808080, #000000;
+    -fx-background-insets: -1 -1 -1 -1, -1 0 0 -1, 0;
+    -fx-padding: 2;
+}
+
+.header-stone-white {
+    -fx-fill: radial-gradient(center 35% 30%, radius 75%, #ffffff 0%, #d6d6d6 60%, #8a8a8a 100%);
+    -fx-stroke: #000000;
+}
+
+.header-stone-black {
+    -fx-fill: radial-gradient(center 35% 30%, radius 75%, #6a6a6a 0%, #111111 60%, #000000 100%);
+    -fx-stroke: #000000;
+}
+
+.turn-mark {
+    -fx-fill: transparent;
+}
+
+.turn-mark.active {
+    -fx-fill: #000000;
+}
+
+.face-button {
+    -fx-background-color: #808080, #0a0a0a, #ffffff, #808080, #dfdfdf, #c0c0c0;
+    -fx-background-insets: 0, 1, 1 2 2 1, 2 2 2 2, 2 3 3 2, 3;
+    -fx-background-radius: 0;
+    -fx-min-width: 34;
+    -fx-pref-width: 34;
+    -fx-max-width: 34;
+    -fx-min-height: 34;
+    -fx-pref-height: 34;
+    -fx-max-height: 34;
+    -fx-padding: 0;
+}
+
+.face-button:pressed {
+    -fx-background-color: #808080, #c0c0c0;
+    -fx-background-insets: 0, 1 0 0 1;
+    -fx-padding: 2 0 0 2;
+}
+
+.face-button:disabled {
+    -fx-opacity: 1;
+}
+
+.board-well {
+    -fx-padding: 9;
+}
+
+.history-list {
+    -fx-background-color: #808080, #ffffff, #0a0a0a, #dfdfdf, #ffffff;
+    -fx-background-insets: 0, 1 0 0 1, 1 1 1 1, 2 1 1 2, 2;
+    -fx-padding: 3;
+    -fx-min-height: 58;
+    -fx-pref-height: 58;
+    -fx-max-height: 58;
+}
+
+.history-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #000000;
+    -fx-font-family: "Courier New";
+    -fx-font-size: 11px;
+    -fx-font-smoothing-type: gray;
+    -fx-padding: 0 2 0 2;
+    -fx-cell-size: 15;
+}
+
+.history-list .list-cell:filled:selected {
+    -fx-background-color: #000080;
+    -fx-text-fill: #ffffff;
+}
+
+.history-list .scroll-bar {
+    -fx-background-color: #dfdfdf;
+}
+
+.history-list .scroll-bar .thumb {
+    -fx-background-color: #0a0a0a, #ffffff, #808080, #dfdfdf, #c0c0c0;
+    -fx-background-insets: 0, 0 1 1 0, 1 1 1 1, 1 2 2 1, 2;
+    -fx-background-radius: 0;
+}
+
+.history-list .scroll-bar .increment-button,
+.history-list .scroll-bar .decrement-button {
+    -fx-background-color: #0a0a0a, #ffffff, #c0c0c0;
+    -fx-background-insets: 0, 0 1 1 0, 1;
+    -fx-background-radius: 0;
+}
+
+.status-cell {
+    -fx-min-height: 18;
+    -fx-pref-height: 18;
+    -fx-max-height: 18;
+    -fx-padding: 0 5 0 5;
+}
+
+.status-stone {
+    -fx-stroke: #000000;
+}
+
+.status-stone.white {
+    -fx-fill: #ffffff;
+}
+
+.status-stone.black {
+    -fx-fill: #000000;
+}

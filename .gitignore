@@ -1,0 +1,15 @@
+# Coursework deliverables that are not part of the repository
+*.mp4
+*_SLIDES.pdf
+README.txt
+
+# Build output
+target/
+*.class
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
